@@ -159,3 +159,91 @@ Mods/
   "menu_start": "Iniciar juego"
 }
 ```
+
+# For Mod Users & Translators
+
+Want to translate your favorite mod into your language? Creating translation files for Translation Helper is simple and doesn't require any programming knowledge!
+
+---
+
+## Prerequisites
+
+Before creating a translation, make sure you have:
+
+* **Translation Helper installed** in your game's `ue4ss/Mods` directory.
+* **A mod that supports Translation Helper.**
+* **A text editor** (e.g., VS Code, Notepad++, Sublime Text, or standard Notepad).
+* **The translation keys** used by the mod.
+
+> [!TIP]
+> **Where to find translation keys:**
+> 1. Check if the mod already includes a default language file (e.g., `ModName_en.json`).
+> 2. Check the mod author's documentation or repository.
+> 3. Ask the mod author directly for their key list.
+
+---
+
+## How to Create a Translation File
+
+### 1. Identify Your Language Code
+
+Translation Helper matches files using standard [IETF language codes](https://en.wikipedia.org/wiki/IETF_language_tag). 
+
+You can use general 2-letter codes (e.g., `es`, `fr`, `en`). If the game requests a specific regional variant like `es-419` or `fr-FR` and a matching regional file is not found, Translation Helper will automatically fall back to the base language file (e.g., `es.json` or `fr.json`).
+
+| Language | Standard Code | Regional Variants (Optional) |
+| :--- | :--- | :--- |
+| **English** | `en` | `en-US`, `en-GB` |
+| **Spanish** | `es` | `es-ES`, `es-419` |
+| **French** | `fr` | `fr-FR`, `fr-CA` |
+| **German** | `de` | `de-DE` |
+| **Japanese** | `ja` | — |
+| **Simplified Chinese** | `zh-Hans` | `zh-CN` |
+| **Traditional Chinese** | `zh-Hant` | `zh-TW` |
+| **Russian** | `ru` | `ru-RU` |
+| **Korean** | `ko` | `ko-KR` |
+| **Portuguese** | `pt` | `pt-BR`, `pt-PT` |
+
+---
+
+### 2. Name Your File
+
+Save your file using the exact format:
+
+```text
+<ModName>_<LanguageCode>.json
+```
+
+* *Example for `InspectTools` in Spanish:* `InspectTools_es.json`
+* *Example for `AdjustableLights` in Japanese:* `AdjustableLights_ja.json`
+
+---
+
+### 3. Write Your Translations
+
+Create a standard JSON file. Map each mod **key** (do not alter this) to your **translated string**:
+
+```json
+{
+  "greeting": "¡Hola! Bienvenido al juego.",
+  "menu_start": "Iniciar juego",
+  "menu_options": "Opciones",
+  "quest_complete": "¡Misión completada!"
+}
+```
+
+> [!IMPORTANT]
+> Always save your file using **UTF-8 encoding** (without BOM). This ensures accented letters and non-Latin alphabets (like Japanese or Chinese characters) are shown properly.
+
+---
+
+### 4. Install the File
+
+Place your completed `.json` file inside the `Localizations` directory located in your `ue4ss/Mods` folder (create the folder if it does not already exist):
+
+```
+ue4ss/
+└── Mods/
+    └── Localizations/
+        └── <ModName>_<LanguageCode>.json
+```
